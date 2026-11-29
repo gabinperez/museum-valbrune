@@ -1,56 +1,299 @@
-/* ==========================================================================
-   Muséum de Valbrune : feuille de style personnalisée
-   Chargée APRÈS la feuille de style de Bootstrap (voir dossier technique).
-   ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. Polices auto-hébergées (fichiers dans assets/fonts/, licence SIL OFL 1.1)
-   -------------------------------------------------------------------------- */
-@font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  src: url("../fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* --------------------------------------------------------------------------
-   2. Variables de la charte (à compléter avec les codes de la planche)
-   -------------------------------------------------------------------------- */
 :root {
-  /* --mv-encre: ;   */
-  /* --mv-lichen: ;  */
-  /* ...             */
+ --mv-encre: ;
+
+ --mv-lichen: ;
+ --mv-lichen-fonce: ;
+ --bs-body-font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+ --bs-body-font-size: 1.0625rem; 
+ --bs-body-color: var(--mv-encre);
+ --bs-link-color-rgb: ;
+}
+h1, h2, h3, .h1, .h2, .h3 { font-family: "Fraunces", Georgia, serif; }
+.btn-primary {
+ --bs-btn-bg: var(--mv-lichen);
+ --bs-btn-border-color: var(--mv-lichen);
+ --bs-btn-hover-bg: var(--mv-lichen-fonce);
+ --bs-btn-hover-border-color: var(--mv-lichen-fonce);
+ --bs-btn-active-bg: var(--mv-lichen-fonce);
+ --bs-btn-active-border-color: var(--mv-lichen-fonce);
 }
 
-/* --------------------------------------------------------------------------
-   3. Vos styles
-   -------------------------------------------------------------------------- */
+:root {
+  --texte: #2d3136;
+  --texte-doux: #5b6168;
+  --fond-sombre: #50545a;
+  --fond-clair: #eceef0; 
+  --fond-hero: #858a92;
+  --gris-bord: #c5c8cd;
+
+body { color: var(--texte); background: #fff; }
+a { color: var(--texte); }
+
+/* 1 · En-tête */
+.logo-box {
+  border: 2px dashed var(--texte);
+  padding: .35rem .9rem;
+  font-size: .75rem;
+  font-weight: 700;
+  color: var(--texte);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.navbar .nav-link {
+  color: var(--texte);
+  font-weight: 600;
+  font-size: .8rem;
+  padding: .25rem 0;
+  margin-left: 1.1rem;
+}
+.navbar .nav-link.active {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
+}
+.btn-billetterie {
+  background: var(--fond-sombre);
+  color: #fff;
+  font-weight: 700;
+  font-size: .8rem;
+  border-radius: .5rem;
+  padding: .65rem 1.2rem;
+  margin-left: 1.5rem;
+}
+.btn-billetterie:hover { background: #3b3e43; color: #fff; }
+
+
+.bandeau-info {
+  background: #f4f5f6;
+  border: 1px dashed #6c7077;
+  font-size: .8rem;
+}
+.bandeau-info .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: .5rem;
+  padding-bottom: .5rem;
+}
+.bandeau-fermer {
+  background: none;
+  border: 0;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--texte);
+}
+
+.hero {
+  position: relative;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  background: var(--fond-hero);
+  overflow: hidden;
+}
+.hero-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.hero-voile {
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 49, 54, .45);
+}
+.hero-contenu { position: relative; z-index: 1; }
+.hero .btn { font-size: .8rem; font-weight: 700; padding: .55rem 1rem; border-radius: .4rem; }
+.hero .btn-light { color: var(--texte); }
+.hero .btn-outline-light { border-width: 2px; }
+
+/* 4 · À l'affiche */
+.carte-expo {
+  border: 2px solid var(--gris-bord);
+  border-radius: .5rem;
+  overflow: hidden;
+  background: #fff;
+}
+.carte-expo .ratio { background: #e9eaec; }
+.carte-expo img { width: 100%; height: 100%; object-fit: cover; }
+.badge-expo {
+  display: inline-block;
+  background: #fff;
+  color: var(--texte);
+  border: 1px solid var(--texte);
+  font-weight: 700;
+  font-size: .65rem;
+  border-radius: 1rem;
+  padding: .2rem .6rem;
+}
+.badge-expo.temporaire { background: var(--gris-bord); }
+.date-label {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+}
+.texte-doux { color: var(--texte-doux); }
+.lien-fleche { color: var(--texte); font-weight: 700; font-size: .8rem; }
+
+.bg-sombre { background: var(--fond-sombre); color: #fff; }
+.chiffre { font-size: 2rem; font-weight: 700; line-height: 1.2; }
+
+.actu { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 1px solid var(--gris-bord); }
+.actu h3 a { color: var(--texte); }
+.carte-lettre {
+  background: var(--fond-clair);
+  border: 2px solid var(--gris-bord);
+  border-radius: .5rem;
+  padding: 1.25rem;
+}
+.carte-lettre .form-control { border: 2px solid var(--gris-bord); border-radius: .4rem; }
+.btn-sombre {
+  background: var(--fond-sombre);
+  color: #fff;
+  font-weight: 700;
+  font-size: .8rem;
+  border-radius: .4rem;
+}
+.btn-sombre:hover { background: #3b3e43; color: #fff; }
+
+.bg-clair { background: var(--fond-clair); }
+.rond {
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--texte);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.logo-blanc {
+  border: 2px dashed #fff;
+  padding: .3rem .9rem;
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.footer-link { color: #fff; text-decoration: none; }
+.footer-link:hover { text-decoration: underline; }
+.rond-social {
+  width: 34px;
+  height: 34px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .6rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+.breadcrumb {
+  font-size: 0.875rem;
+}
+
+h1 {
+  font-weight: 700;
+}
+
+.mentions-section {
+  margin-bottom: 2rem;
+}
+
+.mentions-section h2 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.mentions-section p {
+  margin-bottom: 0;
+  line-height: 1.6;
+}
+
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.btn-sommaire {
+  border: 2px solid var(--encre);
+  border-radius: 999px;
+  color: var(--encre);
+  font-weight: 600;
+  padding: .25rem .9rem;
+  background: #fff;
+}
+
+.btn-sommaire.active,
+.btn-sommaire:hover {
+  background-color: var(--encre);
+  color: #5a6470;
+}
+
+.expo-card {
+  border: 2px solid var(--bordure);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.expo-img {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  object-fit: cover;
+  background-color: var(--craie);
+  display: block;
+}
+
+.expo-img-top {
+  height: 260px;
+}
+
+.expo-lieu {
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: #5a6470;
+}
+
+.expo-details {
+  font-size: .9rem;
+  color: #5a6470;
+}
+
+.badge-permanente {
+  background-color: #fff;
+  color: var(--encre);
+  border: 1px solid var(--encre);
+  font-weight: 600;
+}
+
+.badge-temporaire {
+  background-color: var(--bordure);
+  color: var(--encre);
+  border: 1px solid var(--bordure);
+  font-weight: 600;
+}
+
+.encart-groupes {
+  border-radius: 8px;
+}
